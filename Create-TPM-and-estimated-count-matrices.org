@@ -1,0 +1,62 @@
+* Create index file
+Imported Mus_musculus.GRCm38.cdna.all.fa.gz from ensembl
+#+BEGIN_EXAMPLE
+wget ftp://ftp.ensembl.org/pub/release-94/fasta/mus_musculus/cdna/Mus_musculus.GRCm38.cdna.abinitio.fa.gz
+#+END_EXAMPLE
+Batch script
+#+BEGIN_EXAMPLE
+#!/bin/bash
+# Run the script like this:
+# Where the OPTIONS are all of:
+#SBATCH -A g2018024  #SBATCH -t 2:00:00
+#SBATCH --mail-type=All
+#SBATCH --mail-user=linnea.pettersson@scilifelab.se
+#SBATCH -p node -n 8
+
+module load bioinfo-tools
+module load kallisto
+
+kallisto index -i Mus_musculus.GRCm38.cdna.abinitio.fa.gz.index Mus_musculus.GRCm38.cdna.abinitio.fa.gz
+#+END_EXAMPLE
+* Kallisto quant 
+*** To get the gene counts and TPM values
+#+BEGIN_EXAMPLE
+#!/bin/bash
+# Run the script like this:
+# Where the OPTIONS are all of:
+#SBATCH -A g2018024  #SBATCH -t 2:00:00
+#SBATCH --mail-type=All
+#SBATCH --mail-user=linnea.pettersson@scilifelab.se
+#SBATCH -p node -n 8
+
+module load bioinfo-tools
+module load kallisto
+
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample1 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_10_022_S22_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_10_022_S22_R2_001.fastq.gz 
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample2 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_40_023_S23_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_40_023_S23_R2_001.fastq.gz
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample3 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_4_021_S21_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_4_021_S21_R2_001.fastq.gz
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample4 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_42_024_S24_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_42_024_S24_R2_001.fastq.gz
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample5 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_44_025_S25_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_MI_44_025_S25_R2_001.fastq.gz
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample6 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_35_028_S28_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_35_028_S28_R2_001.fastq.gz
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample7 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_37_029_S29_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_37_029_S29_R2_001.fastq.gz
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample8 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_41_030_S30_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_41_030_S30_R2_001.fastq.gz
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample9 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_5_026_S26_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_5_026_S26_R2_001.fastq.gz
+kallisto quant -i /proj/g2018024/nobackup/TranscriptomicWorkshop/IndexFile/Mus_musculus.GRCm38_steph.cdna.all.fa.gz.index -o /home/linneape/Task/Sample10 /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_7_027_S27_R1_001.fastq.gz /proj/g2018024/nobackup/TranscriptomicWorkshop/FASTQ_Task/CMC_liver_6h_SHAM_7_027_S27_R2_001.fastq.gz
+#+END_EXAMPLE
+** Create a single TSV file that has the TPM abundance and count estimates for all samples
+*** TPM
+#+BEGIN_EXAMPLE
+paste */abundance.tsv | cut -f 1,2,5,10,15,20,25,30,35,40,45,50 > transcript_tpms_all_samples.tsv
+ls -1 */abundance.tsv | perl -ne 'chomp $_; if ($_ =~ /(\S+)\/abundance\.tsv/){print "\t$1"}' | perl -ne 'print "Transcript.stable.ID.version\tlength$_\n"' > header.tsv
+cat header.tsv transcript_tpms_all_samples.tsv | grep -v "tpm" > transcript_tpms_all_samples.tsv2
+mv transcript_tpms_all_samples.tsv2 transcript_tpms_all_samples.tsv
+rm -f header.tsv
+#+END_EXAMPLE
+*** Estimated counts
+#+BEGIN_EXAMPLE
+paste */abundance.tsv | cut -f 1,2,4,9,14,19,24,29,34,39,44,49 > transcript_counts_all_samples.tsv
+ls -1 */abundance.tsv | perl -ne 'chomp $_; if ($_ =~ /(\S+)\/abundance\.tsv/){print "\t$1"}' | perl -ne 'print "Transcript.stable.ID.version\tlength$_\n"' > header.tsv
+cat header.tsv transcript_counts_all_samples.tsv | grep -v "est_counts" > transcript_counts_all_samples.tsv2
+mv transcript_counts_all_samples.tsv2 transcript_counts_all_samples.tsv
+rm -f header.tsv
+#+END_EXAMPLE
