@@ -1,4 +1,4 @@
-* Create index file
+* 1. Build an index for mice
 Imported Mus_musculus.GRCm38.cdna.all.fa.gz from ensembl
 #+BEGIN_EXAMPLE
 wget ftp://ftp.ensembl.org/pub/release-94/fasta/mus_musculus/cdna/Mus_musculus.GRCm38.cdna.abinitio.fa.gz
@@ -18,7 +18,7 @@ module load kallisto
 
 kallisto index -i Mus_musculus.GRCm38.cdna.abinitio.fa.gz.index Mus_musculus.GRCm38.cdna.abinitio.fa.gz
 #+END_EXAMPLE
-* Kallisto quant 
+* 2. Process the FASTQ files
 *** To get the gene counts and TPM values
 #+BEGIN_EXAMPLE
 #!/bin/bash
