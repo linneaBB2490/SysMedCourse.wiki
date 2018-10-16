@@ -26,4 +26,4 @@ write.csv(y, "tpm_matrix_genename_task.csv")
 #+END_EXAMPLE
 
 ** PCA plot 
-
+[[https://user-images.githubusercontent.com/24250437/47014542-d10ee700-d14a-11e8-93dd-6d8fc3deb007.jpeg]]
