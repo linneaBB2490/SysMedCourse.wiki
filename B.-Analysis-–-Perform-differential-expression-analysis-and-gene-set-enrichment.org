@@ -1,0 +1,26 @@
+*  1. Convert transcript ids to genes and pre-process transcriptomics data
+*** R script used 
+#+BEGIN_EXAMPLE
+library(plyr)
+
+##MAP AND COMBINE IN GENE LEVEL
+#Imports a file used to map Ensembl ids to Gene Symbols
+mapping=read.table('/Users/linneapettersson/Desktop/phd2018-master/Workshop/TranscriptomicsWorkshop/Part1/Mus_musculus_Ensembl2Gene.txt',row.names=2, stringsAsFactors = F, sep='\t', header=TRUE)
+
+x=read.csv('/Users/linneapettersson/Desktop/SysMedCourse/Task/transcript_counts_all_samples.tsv', header = TRUE, sep='\t', stringsAsFactors = F,row.names=1)
+
+x[,"Gene.name"]=mapping[row.names(x),"Gene.name"] #Adds a column with the gene names
+
+#The following lines prepare the DESeq output to be used in GSEA
+x=x[!is.na(x$Gene.name),] #Excludes Ensembl ids without corresponding gene symbols
+x=ddply(x,'Gene.name',numcolwise(sum)) #For genes with multiple hits, sum its transcripts
+
+write.csv(x, "est_count_matrix_genename_task.csv")
+
+y=read.csv('/Users/linneapettersson/Desktop/SysMedCourse/Task/transcript_tpms_all_samples.tsv',header = TRUE, sep='\t', stringsAsFactors = F,row.names=1)
+y[,"Gene.name"]=mapping[row.names(y),"Gene.name"] #Adds a column with the gene names
+y=y[!is.na(y$Gene.name),] #Excludes Ensembl ids without corresponding gene symbols
+y=ddply(y,'Gene.name',numcolwise(sum))
+
+write.csv(y, "tpm_matrix_genename_task.csv")
+#+END_EXAMPLE
