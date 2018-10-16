@@ -1,4 +1,4 @@
-*  1. Convert transcript ids to genes and pre-process transcriptomics data
+[[https://user-images.githubusercontent.com/24250437/47014542-d10ee700-d14a-11e8-93dd-6d8fc3deb007.jpeg]]*  1. Convert transcript ids to genes and pre-process transcriptomics data
 *** R script used 
 #+BEGIN_EXAMPLE
 library(plyr)
